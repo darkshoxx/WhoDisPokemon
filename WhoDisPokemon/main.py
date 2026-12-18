@@ -1,6 +1,6 @@
 import os
 
-import cv2
+
 from PIL import Image
 
 from WhoDisPokemon.audio import create_answer_video, create_question_video
@@ -51,6 +51,7 @@ def make_transparent_image(dex):
 
 
 def generate_video_files(pokedex: int):
+    import cv2
     # get original and masked image paths
     source_image_path = os.path.join(SPRITE_FOLDER, f"{pokedex}.png")
     transparent_image_path = os.path.join(HERE, "wtp.png")
@@ -60,9 +61,11 @@ def generate_video_files(pokedex: int):
     end_frame = 255
     frame_counter = 1
     ret, frame = cap.read()
-    file_writer_start = cv2.VideoWriter(WTP_START, -1, 30.0, (1280, 720))
-    file_writer_question = cv2.VideoWriter(WTP_QUESTION, -1, 30.0, (1280, 720))
-    file_writer_answer = cv2.VideoWriter(WTP_ANSWER, -1, 30.0, (1280, 720))
+    fourcc = cv2.VideoWriter.fourcc(*'mp4v')
+    # fourcc = cv2.VideoWriter.fourcc(*'avc1')
+    file_writer_start = cv2.VideoWriter(WTP_START, fourcc, 30.0, (1280, 720))
+    file_writer_question = cv2.VideoWriter(WTP_QUESTION, fourcc, 30.0, (1280, 720))
+    file_writer_answer = cv2.VideoWriter(WTP_ANSWER, fourcc, 30.0, (1280, 720))
 
     # load images
     with Image.open(transparent_image_path) as current_image_object:
@@ -138,7 +141,7 @@ if __name__ == "__main__":
 
     dex = 120
     prepare_question(dex)
-    prepare_answer(dex)
+    # prepare_answer(dex)
 
     # ##  Overnight test run to find errors in video generation (case 678)
 
