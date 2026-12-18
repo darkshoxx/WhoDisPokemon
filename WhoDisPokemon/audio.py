@@ -20,6 +20,7 @@ AudioSegment.converter = "ffmpeg"
 AudioSegment.ffmpeg = "ffmpeg"
 
 import pydub.utils
+
 _orig_popen = pydub.utils.Popen
 def _silent_popen(*args, **kwargs):
     if sys.platform == "win32":
@@ -86,7 +87,7 @@ def combine_audio_and_video(video_path, audio_path, export_path):
         ffmpeg.output(
             video.video, audio.audio,
             export_path,
-            vcodec="libx264",    
+            vcodec="libx264",
             acodec="aac",
             # shortest=None,      # trim to shortest stream (matches moviepy .subclip behaviour)
         ).overwrite_output()

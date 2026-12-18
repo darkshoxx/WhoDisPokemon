@@ -1,6 +1,5 @@
 import os
 
-
 from PIL import Image
 
 from WhoDisPokemon.audio import create_answer_video, create_question_video
@@ -52,6 +51,7 @@ def make_transparent_image(dex):
 
 def generate_video_files(pokedex: int):
     import cv2
+
     # get original and masked image paths
     source_image_path = os.path.join(SPRITE_FOLDER, f"{pokedex}.png")
     transparent_image_path = os.path.join(HERE, "wtp.png")
